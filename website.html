@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kadolab - Turn Your Phone into a Powerful SMS Gateway</title>
+    <style>
+        /* --- THEME & VARIABLES --- */
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --text-color: #343a40;
+            --secondary-text-color: #6c757d;
+            --bg-color: #ffffff;
+            --light-bg-color: #f8f9fa;
+            --border-color: #dee2e6;
+            --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        /* --- GENERAL STYLES & RESET --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        .header {
+            background: var(--bg-color);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background-image: linear-gradient(45deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background-color: var(--light-bg-color);
+            padding: 100px 0;
+            text-align: center;
+            overflow: hidden;
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--secondary-text-color);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        .hero-image {
+            margin-top: 50px;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* --- FEATURES SECTION --- */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .section-title p {
+            color: var(--secondary-text-color);
+            font-size: 1.1rem;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            background: var(--bg-color);
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        .feature-card .icon {
+            display: inline-block;
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            background-image: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- GOAL SECTION --- */
+        .goal-section {
+            background-color: var(--light-bg-color);
+        }
+        .goal-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        .goal-text { flex: 1; }
+        .goal-image { flex: 1; text-align: center; }
+        .goal-image img { max-width: 100%; border-radius: 10px; }
+
+        /* --- CTA SECTION --- */
+        .cta-section {
+            background-image: linear-gradient(45deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: #fff;
+            text-align: center;
+            border-radius: 15px;
+            padding: 60px 40px;
+            margin: 0 20px;
+        }
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+        }
+        .cta-section .btn {
+            background: #fff;
+            color: var(--primary-color);
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: #111;
+            color: #aaa;
+            padding: 60px 0 20px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-about, .footer-links {
+            flex: 1;
+            min-width: 250px;
+        }
+        .footer-about h3 {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        .footer-links h4 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        .footer-links ul {
+            list-style: none;
+        }
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: #fff;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+
+        /* --- ANIMATIONS & RESPONSIVENESS --- */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 992px) {
+            .goal-content { flex-direction: column; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Simple hide for mobile, can be replaced with a burger menu */
+            .hero-content h1 { font-size: 2.5rem; }
+            .section-title h2, .cta-section h2 { font-size: 2rem; }
+            section { padding: 60px 0; }
+            .container { padding: 0 15px; }
+            .cta-section { margin: 0 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Kadolab</a>
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#goal">Our Goal</a></li>
+                </ul>
+                <a href="http://apidoc.kadolab.com" target="_blank" class="btn btn-primary">API Documentation</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content hidden">
+                    <h1>Turn Your Phone into a Powerful SMS Gateway</h1>
+                    <p>Leverage your existing Android device and mobile plan to send automated messages. Kadolab provides a simple, developer-friendly API to connect your applications to your own phone number in minutes.</p>
+                    <a href="http://apidoc.kadolab.com" target="_blank" class="btn btn-primary">Explore the API Docs</a>
+                </div>
+                <div class="hero-image hidden">
+                    <svg width="400" height="250" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:var(--primary-color);stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:var(--secondary-color);stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="50" y="20" width="300" height="210" rx="20" fill="#fff" stroke="#e0e0e0" stroke-width="2"/>
+                        <rect x="65" y="35" width="270" height="180" rx="10" fill="url(#grad1)" opacity="0.1"/>
+                        <path d="M 80 70 L 140 70 M 80 80 L 180 80" stroke="url(#grad1)" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="310" cy="60" r="15" fill="url(#grad1)" opacity="0.8"/>
+                        <path d="M 220 150 Q 260 110, 300 150 T 380 150" stroke="url(#grad1)" stroke-width="3" fill="none" stroke-dasharray="5 5" opacity="0.6"/>
+                        <text x="110" y="180" font-family="monospace" font-size="24" fill="var(--primary-color)">&lt;/&gt; API</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section id="features">
+            <div class="container">
+                <div class="section-title hidden">
+                    <h2>Why Kadolab is Different</h2>
+                    <p>We provide a unique bridge between your code and your personal device.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card hidden">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16"><path d="M11 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h6zM5 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H5z"/><path d="M8 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+                        </div>
+                        <h3>Use Your Own Number</h3>
+                        <p>Send messages from the SIM card in your phone. This means replies go directly to you, and your contacts recognize the number.</p>
+                    </div>
+                    <div class="feature-card hidden">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M.146 8.354a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L1.707 7.5H10.5a.5.5 0 0 1 0 1H1.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3zM16 8a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1 0-1h9A.5.5 0 0 1 16 8zm-4.5 3.5a.5.5 0 0 1 0-.708l3-3a.5.5 0 0 1 .708.708L13.707 11.5H5.5a.5.5 0 0 1 0-1h8.207l-2.147-2.146a.5.5 0 0 1 .708-.708l3 3z"/></svg>
+                        </div>
+                        <h3>Simple & Powerful API</h3>
+                        <p>Our REST API is designed for developers. It's straightforward, well-documented, and allows for quick integration into any project.</p>
+                    </div>
+                    <div class="feature-card hidden">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16"><path d="M4 3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H4zm-2 1a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4z"/><path d="M5.5 5.5A.5.5 0 0 1 6 5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5zm0 2A.5.5 0 0 1 6 7h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5zm0 2A.5.5 0 0 1 6 9h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5z"/></svg>
+                        </div>
+                        <h3>Cost-Effective</h3>
+                        <p>No per-message fees from us. You simply use your existing mobile carrier plan, making it an incredibly affordable solution for automation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="goal" class="goal-section">
+            <div class="container">
+                <div class="goal-content">
+                    <div class="goal-text hidden">
+                        <div class="section-title" style="text-align: left; margin-bottom: 30px;">
+                            <h2>Our Goal: Democratizing Communication</h2>
+                        </div>
+                        <p>In a world of complex systems and expensive services, we believe in the power of simplicity. Our mission is to empower developers, small businesses, and hobbyists to create meaningful, automated interactions without the high cost or infrastructure overhead.</p>
+                        <p>Kadolab was born from a simple idea: your phone is already a powerful communication tool. We just provide the bridge to unlock its full potential, making SMS automation accessible to everyone.</p>
+                    </div>
+                    <div class="goal-image hidden">
+                        <img src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?ixlib=rb-4.0.3&q=80&w=800" alt="Team working on a project" style="object-fit: cover; height: 400px;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="cta-section hidden">
+                    <h2>Ready to Start Building?</h2>
+                    <p>Dive into our documentation to see how easy it is to get started. Your first message is just a few API calls away.</p>
+                    <a href="http://apidoc.kadolab.com" target="_blank" class="btn">View API Documentation</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <h3>Kadolab</h3>
+                    <p>Connecting your code to your world, one message at a time. Simple, powerful, and personal SMS automation.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#goal">Our Goal</a></li>
+                        <li><a href="http://apidoc.kadolab.com" target="_blank">API Documentation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Kadolab. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for on-scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            const hiddenElements = document.querySelectorAll('.hidden');
+            hiddenElements.forEach(el => observer.observe(el));
+        });
+    </script>
+
+</body>
+</html>
